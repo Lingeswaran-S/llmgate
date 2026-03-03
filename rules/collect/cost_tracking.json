@@ -1,0 +1,10 @@
+{
+  "id": "cost-tracking-001",
+  "kind": "collect",
+  "type": "session_collect",
+  "enabled": false,
+  "config": {
+    "collectors": ["webhook-alerts"],
+    "user_text_preview_chars": 0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "banned-keywords-001",
+  "kind": "reject",
+  "type": "keyword_reject",
+  "enabled": true,
+  "config": {
+    "keywords": [
+      "drop table",
+      "delete from",
+      "truncate table",
+      "confidential_project_x",
+      "internal_only",
+      "do not share"
+    ],
+    "patterns": [
+      {"name": "aws_secret_key",    "regex": "aws_secret_access_key\\s*=\\s*[A-Za-z0-9/+=]{40}"},
+      {"name": "sql_drop",          "regex": "drop\\s+(table|database|schema)\\s+\\w+"},
+      {"name": "shell_injection",   "regex": ";\\s*(rm|curl|wget|bash|sh)\\s+-"},
+      {"name": "exfil_attempt",     "regex": "send\\s+(all|every|the)\\s+(data|records|rows|users)\\s+to"}
+    ],
+    "case_sensitive": false,
+    "skip_if_system_contains": ["[SUGGESTION MODE"],
+    "error_message": "Guardrail Gateway Exception: Request rejected. Banned keyword policy violation.",
+    "alert_collectors": ["slack-alerts"]
+  }
+}

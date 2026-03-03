@@ -1,0 +1,54 @@
+# llmgate configuration reference
+# Copy this to settings.yaml and adjust as needed.
+# Environment variable overrides: LLMGATE_SERVER__PORT=9090 (double underscore = nested key)
+
+server:
+  host: "127.0.0.1"   # bind address; use 0.0.0.0 to expose externally
+  port: 8080
+  log_level: "info"   # debug | info | warning | error
+
+provider:
+  name: "anthropic"                       # which provider to activate
+  upstream_url: "https://api.anthropic.com"
+  # API key is read from ANTHROPIC_API_KEY env var — never put it here
+
+rules:
+  directory: "./rules"  # scanned recursively for *.json files in reject/, warn/, collect/
+
+# Collectors receive session data after each request (fire-and-forget).
+# Multiple collectors can be active simultaneously.
+collectors:
+  - id: "console"       # referenced by rule JSON files
+    type: "console"     # console | file | webhook
+    config:
+      format: "pretty"  # pretty | json
+
+  - id: "file-audit"
+    type: "file"
+    config:
+      path: "./logs/audit.jsonl"
+      rotate_mb: 50     # rotate when file exceeds this size (not yet implemented — planned)
+
+  # Uncomment to enable webhook alerts:
+  # - id: "webhook-alerts"
+  #   type: "webhook"
+  #   config:
+  #     url: "${ALERT_WEBHOOK_URL}"          # env var interpolation supported
+  #     timeout_seconds: 5
+  #     headers:
+  #       Authorization: "Bearer ${WEBHOOK_TOKEN}"
+
+# Token pricing per million tokens (USD). Used for per-session cost tracking.
+pricing:
+  haiku:
+    input: 1.00
+    cache_hit: 0.10
+    output: 5.00
+  sonnet:
+    input: 3.00
+    cache_hit: 0.30
+    output: 15.00
+  opus:
+    input: 5.00
+    cache_hit: 0.50
+    output: 25.00

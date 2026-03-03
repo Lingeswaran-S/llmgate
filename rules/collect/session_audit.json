@@ -1,0 +1,10 @@
+{
+  "id": "session-audit-001",
+  "kind": "collect",
+  "type": "session_collect",
+  "enabled": true,
+  "config": {
+    "collectors": ["file-audit", "console","webhook-alerts"],
+    "user_text_preview_chars": 200
+  }
+}

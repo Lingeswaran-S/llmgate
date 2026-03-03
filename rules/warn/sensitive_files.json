@@ -1,0 +1,9 @@
+{
+  "id": "sensitive-files-001",
+  "kind": "warn",
+  "type": "sensitive_file",
+  "enabled": true,
+  "config": {
+    "alert_collectors": []
+  }
+}

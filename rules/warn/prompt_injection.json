@@ -1,0 +1,9 @@
+{
+  "id": "prompt-injection-001",
+  "kind": "warn",
+  "type": "prompt_injection",
+  "enabled": true,
+  "config": {
+    "alert_collectors": ["webhook-alerts"]
+  }
+}

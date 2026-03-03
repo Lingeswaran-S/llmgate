@@ -1,0 +1,10 @@
+{
+  "id": "cost-budget-001",
+  "kind": "reject",
+  "type": "cost_budget",
+  "enabled": true,
+  "config": {
+    "max_session_cost_usd": 5.00,
+    "error_message": "Session budget exceeded ($5.00 limit). Contact your administrator."
+  }
+}

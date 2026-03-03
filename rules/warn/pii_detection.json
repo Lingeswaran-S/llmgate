@@ -1,0 +1,17 @@
+{
+  "id": "pii-warn-001",
+  "kind": "warn",
+  "type": "pii_warn",
+  "enabled": true,
+  "config": {
+    "patterns": [
+      {"name": "email",             "regex": "[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}"},
+      {"name": "aws_access_key",    "regex": "AKIA[0-9A-Z]{16}"},
+      {"name": "private_key",       "regex": "-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----"},
+      {"name": "connection_string", "regex": "(mongodb|postgresql|mysql)://[^\\s]+"},
+      {"name": "github_token",      "regex": "gh[ps]_[A-Za-z0-9]{36}"},
+      {"name": "generic_secret",    "regex": "(?i)(api[_\\-]?key|secret[_\\-]?key|password)\\s*[=:]\\s*['\"]?[A-Za-z0-9_\\-\\.]{8,}"}
+    ],
+    "alert_collectors": ["slack-alerts"]
+  }
+}

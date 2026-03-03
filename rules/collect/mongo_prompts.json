@@ -1,0 +1,10 @@
+{
+  "id": "mongo-prompts-001",
+  "kind": "collect",
+  "type": "session_collect",
+  "enabled": true,
+  "config": {
+    "collectors": ["mongo-sessions"],
+    "user_text_preview_chars": 1000
+  }
+}

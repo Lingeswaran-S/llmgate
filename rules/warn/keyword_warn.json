@@ -1,0 +1,21 @@
+{
+  "id": "keyword-warn-001",
+  "kind": "warn",
+  "type": "keyword_warn",
+  "enabled": true,
+  "config": {
+    "keywords": [
+      "production database",
+      "prod db",
+      "live server",
+      "customer data"
+    ],
+    "patterns": [
+      {"name": "hardcoded_password", "regex": "password\\s*=\\s*['\"][^'\"]{4,}['\"]"},
+      {"name": "ip_address",         "regex": "\\b(?:10|172|192\\.168)\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\b"}
+    ],
+    "case_sensitive": false,
+    "error_message": "Sensitive content detected in prompt.",
+    "alert_collectors": ["slack-alerts"]
+  }
+}
